@@ -2,7 +2,7 @@
 
 Demonstrates how Mindee invoice extractions can feed a VAT check using OpenAccountants sample rules, with an optional live MCP connection.
 
-Default runs use bundled sample responses. Their rates, verdicts and reviewer labels are illustrative fixtures, not evidence that an accountant reviewed the demo or a live skill. For live use, check the fetched skill's review status, reviewer, version and review date against the [review method](https://www.openaccountants.com/review-method). A jurisdiction lead's name alone does not establish review. Have a qualified professional review outputs before filing or acting on them.
+Default runs use bundled sample responses. Their rates and verdicts are illustrative fixtures, and mock runs label outputs as a bundled sample fixture rather than live accountant sign-off. For live use, check the fetched skill's review status, reviewer, version and review date against the [review method](https://www.openaccountants.com/review-method). A jurisdiction lead's name alone does not establish review. Have a qualified professional review outputs before filing or acting on them.
 
 ```
 invoice.pdf
@@ -27,7 +27,7 @@ Mindee's customers (fintechs, AP automation, accounting platforms) ask one quest
 
 ## What it shows
 
-Three sample invoices (real Mindee extraction shape), run through the OpenAccountants MCP. The bundled Malta response includes an illustrative reviewer label; the demo does not establish review of a live skill:
+Three sample invoices (real Mindee extraction shape), run through the OpenAccountants MCP. Mock runs label output as a bundled sample fixture with no accountant sign-off:
 
 | Sample | Scenario | Expected verdict |
 |--------|----------|------------------|
@@ -73,4 +73,4 @@ python pipeline.py --pdf path/to/real_invoice.pdf
 ## Honest notes (read before the pitch)
 
 - The VAT decision logic in `vat_check.py` is a **deliberate simplification** of EU place-of-supply rules (domestic standard-rate vs intra-EU B2B reverse charge); enough to make the demo land. In production the OA *skill* carries the full rule set and an AI agent reasons over it; professional review must be established for the specific skill version and your facts.
-- The bundled OA responses mirror the live MCP's shape; values marked `<<from live MCP>>` are sample placeholders. Live mode attempts a separate MCP request; this README does not establish the returned skill's review status.
+- The bundled OA responses mirror the live MCP's shape and carry no accountant sign-off. Live mode attempts a separate MCP request; inspect the returned skill's approval metadata before relying on outputs.
